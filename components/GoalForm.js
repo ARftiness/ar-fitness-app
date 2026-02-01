@@ -18,6 +18,17 @@ export default function GoalForm() {
       });
       const data = await res.json();
       setWorkout(data.workout);
+      // Save to workout history in localStorage
+      if (data.workout) {
+        const historyItem = {
+          id: Date.now(),
+          goal: goal,
+          workout: data.workout,
+          date: new Date().toISOString(),
+        };
+        const existingHistory = JSON.parse(localStorage.getItem("workoutHistory") || "[]");
+        localStorage.setItem("workoutHistory", JSON.stringify([historyItem, ...existingHistory]));
+      }
     } catch (err) {
       console.error(err);
     } finally {
