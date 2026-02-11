@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-navy-900 text-gray-100 antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-navy-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-navy-600 rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-navy-700;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-navy-800 border border-navy-600 rounded-lg p-4;
+  }
+
+  .card-header {
+    @apply text-sm font-semibold text-gray-400 uppercase tracking-wider mb-3;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-hurricane {
+    @apply bg-red-900/50 text-red-300 border border-red-700/50;
+  }
+
+  .badge-wildfire {
+    @apply bg-orange-900/50 text-orange-300 border border-orange-700/50;
+  }
+
+  .badge-earthquake {
+    @apply bg-amber-900/50 text-amber-300 border border-amber-700/50;
+  }
+
+  .badge-flood {
+    @apply bg-blue-900/50 text-blue-300 border border-blue-700/50;
+  }
+
+  .badge-winter_storm {
+    @apply bg-cyan-900/50 text-cyan-300 border border-cyan-700/50;
+  }
+
+  .badge-tornado {
+    @apply bg-purple-900/50 text-purple-300 border border-purple-700/50;
+  }
+
+  .severity-bar {
+    @apply h-2 rounded-full;
+  }
+
+  .btn-primary {
+    @apply bg-accent hover:bg-accent-dark text-white font-medium px-4 py-2 rounded-lg transition-colors;
+  }
+
+  .btn-secondary {
+    @apply bg-navy-600 hover:bg-navy-700 text-gray-200 font-medium px-4 py-2 rounded-lg transition-colors border border-navy-600;
+  }
+}
