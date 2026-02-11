@@ -108,6 +108,36 @@ def _seasonal_match_score(
     return 0.0
 
 
+def calculate_similarity(
+    event_type: str,
+    event_severity: float,
+    event_state: str | None,
+    event_fema_region: int | None,
+    event_quarter: int | None,
+    analog_type: str,
+    analog_severity_min: float | None,
+    analog_severity_max: float | None,
+    analog_state: str | None,
+    analog_fema_region: int | None,
+    analog_quarter: int | None,
+) -> float:
+    """
+    Calculate a composite similarity score between an event and a historical
+    analog.  Useful for testing and direct invocation outside the DB path.
+    """
+    type_score = _type_match_score(event_type, analog_type)
+    geo_score = _geo_proximity_score(event_state, event_fema_region, analog_state, analog_fema_region)
+    sev_score = _severity_range_score(event_severity, analog_severity_min, analog_severity_max)
+    season_score = _seasonal_match_score(event_quarter, analog_quarter)
+
+    return (
+        type_score * 0.40
+        + geo_score * 0.30
+        + sev_score * 0.20
+        + season_score * 0.10
+    )
+
+
 def _event_quarter(event: dict[str, Any]) -> int | None:
     """Derive the calendar quarter from the event's declared_at field."""
     declared_at = event.get("declared_at")

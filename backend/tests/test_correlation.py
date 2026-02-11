@@ -45,10 +45,13 @@ def test_severity_range_score():
     assert _severity_range_score(7.5, 7.0, 8.0) == 1.0
     assert _severity_range_score(7.0, 6.5, 7.5) == 1.0
 
-    # Within 2.0 range
-    assert _severity_range_score(8.0, 6.0, 7.0) == 0.5
+    # Within 1.0 of range edge (distance=1.0 from max 7.0)
+    assert _severity_range_score(8.0, 6.0, 7.0) == 1.0
 
-    # Out of range
+    # Within 2.0 of range edge (distance=1.5 from max 7.0)
+    assert _severity_range_score(8.5, 6.0, 7.0) == 0.5
+
+    # Out of range (distance > 2.0)
     assert _severity_range_score(3.0, 7.0, 9.0) == 0.0
 
 

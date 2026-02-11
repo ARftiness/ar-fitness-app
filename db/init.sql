@@ -163,3 +163,45 @@ VALUES
 -- Seed initial mobilization index
 INSERT INTO mobilization_index (score, label, active_events, cumulative_severity, geographic_spread, inputs)
 VALUES (3.2, 'ELEVATED', 5, 24.5, 0.3, '{"event_count": 5, "avg_severity": 4.9, "regions_affected": 3, "declaration_velocity": 0.8}');
+
+-- Seed demo events for the dashboard
+INSERT INTO events (id, source, event_type, title, severity, lat, lon, state, county, fema_region, declared_at, status, estimated_affected, fema_declaration_id, raw_data)
+VALUES
+    ('a0000001-0000-0000-0000-000000000001', 'fema', 'hurricane', 'Hurricane Milton - FL', 8.5, 27.95, -82.46, 'FL', 'Hillsborough County', 4, NOW() - INTERVAL '2 days', 'active', 450000, 'DR-4828-FL', '{"source_id": "DR-4828-FL"}'),
+    ('a0000001-0000-0000-0000-000000000002', 'fema', 'hurricane', 'Hurricane Milton - FL (Lee County)', 8.5, 26.64, -81.87, 'FL', 'Lee County', 4, NOW() - INTERVAL '2 days', 'active', 320000, 'DR-4828-FL-LEE', '{"source_id": "DR-4828-FL-LEE"}'),
+    ('a0000001-0000-0000-0000-000000000003', 'noaa', 'winter_storm', 'Winter Storm Warning - Upstate NY', 7.0, 43.16, -77.61, 'NY', 'Monroe County', 2, NOW() - INTERVAL '12 hours', 'active', 180000, NULL, '{"source_id": "NWS-WS-NY-001"}'),
+    ('a0000001-0000-0000-0000-000000000004', 'usgs', 'earthquake', 'M 5.8 - 12 km SE of Ridgecrest, CA', 6.0, 35.62, -117.59, 'CA', 'Kern County', 9, NOW() - INTERVAL '6 hours', 'active', 50000, NULL, '{"source_id": "us7000m001"}'),
+    ('a0000001-0000-0000-0000-000000000005', 'noaa', 'wildfire', 'Red Flag Warning - Southern California', 6.5, 34.05, -118.24, 'CA', 'Los Angeles County', 9, NOW() - INTERVAL '1 day', 'active', 200000, NULL, '{"source_id": "NWS-RFW-CA-001"}'),
+    ('a0000001-0000-0000-0000-000000000006', 'fema', 'flood', 'Severe Flooding - Louisiana', 7.5, 30.45, -91.19, 'LA', 'East Baton Rouge Parish', 6, NOW() - INTERVAL '3 days', 'active', 120000, 'DR-4830-LA', '{"source_id": "DR-4830-LA"}'),
+    ('a0000001-0000-0000-0000-000000000007', 'noaa', 'tornado', 'Tornado Watch - Central Oklahoma', 7.0, 35.47, -97.52, 'OK', 'Oklahoma County', 6, NOW() - INTERVAL '4 hours', 'active', 85000, NULL, '{"source_id": "NWS-TOR-OK-001"}'),
+    ('a0000001-0000-0000-0000-000000000008', 'noaa', 'winter_storm', 'Ice Storm Warning - North Texas', 5.5, 32.78, -96.80, 'TX', 'Dallas County', 6, NOW() - INTERVAL '18 hours', 'active', 250000, NULL, '{"source_id": "NWS-IS-TX-001"}'),
+    ('a0000001-0000-0000-0000-000000000009', 'usgs', 'earthquake', 'M 4.1 - 8 km N of Anchorage, AK', 4.0, 61.27, -149.90, 'AK', NULL, 10, NOW() - INTERVAL '1 day', 'active', 15000, NULL, '{"source_id": "us7000m002"}'),
+    ('a0000001-0000-0000-0000-000000000010', 'fema', 'hurricane', 'Tropical Storm - NC Coast', 5.5, 34.23, -77.94, 'NC', 'New Hanover County', 4, NOW() - INTERVAL '5 days', 'monitoring', 95000, 'DR-4825-NC', '{"source_id": "DR-4825-NC"}');
+
+-- Seed demo contracts
+INSERT INTO contracts (source_id, title, description, agency, office, naics_code, solicitation_number, response_deadline, place_of_performance, state, set_aside_type, estimated_value, status, posted_at)
+VALUES
+    ('SAM-2025-001', 'Emergency Debris Removal - Hurricane Milton FL', 'Debris removal and disposal in hurricane-affected counties of Florida.', 'Federal Emergency Management Agency', 'FEMA Region 4', '562119', '70FBR025Q00001', NOW() + INTERVAL '14 days', 'Hillsborough County, FL', 'FL', 'Small Business', 5200000, 'active', NOW() - INTERVAL '3 days'),
+    ('SAM-2025-002', 'Temporary Generator and Power Distribution - FL', 'Emergency power generation for shelters and critical facilities.', 'Federal Emergency Management Agency', 'FEMA Region 4', '532490', '70FBR025Q00002', NOW() + INTERVAL '7 days', 'Multiple FL Locations', 'FL', '', 1500000, 'active', NOW() - INTERVAL '2 days'),
+    ('SAM-2025-003', 'Mass Care Feeding Services - FL Hurricane Relief', 'Catering for displaced populations in emergency shelters.', 'Federal Emergency Management Agency', 'FEMA Region 4', '722310', '70FBR025Q00003', NOW() + INTERVAL '10 days', 'Tampa, FL', 'FL', '8(a)', 2100000, 'active', NOW() - INTERVAL '1 day'),
+    ('SAM-2025-004', 'Emergency Electrical Restoration - NY Winter Storm', 'Power infrastructure repair after severe winter storm damage.', 'Federal Emergency Management Agency', 'FEMA Region 2', '238210', '70FBR025Q00004', NOW() + INTERVAL '12 days', 'Rochester, NY', 'NY', '', 1800000, 'active', NOW() - INTERVAL '1 day'),
+    ('SAM-2025-005', 'Portable Sanitation - LA Flood Response', 'Portable restrooms and waste management for flood staging areas.', 'Federal Emergency Management Agency', 'FEMA Region 6', '562991', '70FBR025Q00005', NOW() + INTERVAL '18 days', 'Baton Rouge, LA', 'LA', 'Small Business', 650000, 'active', NOW() - INTERVAL '4 days'),
+    ('SAM-2025-006', 'Base Camp Operations - CA Wildfire Response', 'Setup and operation of base camps for wildfire response crews.', 'U.S. Forest Service', 'Region 5', '561210', 'AG-9A84-S-25-0001', NOW() + INTERVAL '5 days', 'San Bernardino County, CA', 'CA', '', 3200000, 'active', NOW() - INTERVAL '1 day'),
+    ('SAM-2025-007', 'Emergency Levee Repair - Louisiana Flooding', 'Urgent repair of flood-damaged levee infrastructure.', 'U.S. Army Corps of Engineers', 'New Orleans District', '236220', 'W912P825B0001', NOW() + INTERVAL '21 days', 'East Baton Rouge, LA', 'LA', '', 7500000, 'active', NOW() - INTERVAL '5 days'),
+    ('SAM-2025-008', 'Heavy Equipment Rental - OK Tornado Recovery', 'Construction equipment for tornado debris clearing operations.', 'Federal Emergency Management Agency', 'FEMA Region 6', '532490', '70FBR025Q00008', NOW() + INTERVAL '9 days', 'Oklahoma City, OK', 'OK', 'SDVOSB', 950000, 'active', NOW() - INTERVAL '2 days');
+
+-- Seed demo predictions linked to events
+INSERT INTO predictions (triggered_by_event, predicted_service, predicted_naics, predicted_post_date, predicted_value_low, predicted_value_high, confidence, status)
+VALUES
+    ('a0000001-0000-0000-0000-000000000001', 'Debris Removal', '562119', NOW() + INTERVAL '3 days', 3500000, 7500000, 0.89, 'pending'),
+    ('a0000001-0000-0000-0000-000000000001', 'Facilities Support', '561210', NOW() + INTERVAL '5 days', 1750000, 3750000, 0.85, 'pending'),
+    ('a0000001-0000-0000-0000-000000000001', 'Generator/Equipment Rental', '532490', NOW() + INTERVAL '2 days', 840000, 1800000, 0.82, 'pending'),
+    ('a0000001-0000-0000-0000-000000000001', 'Emergency Construction', '236220', NOW() + INTERVAL '14 days', 5600000, 12000000, 0.76, 'pending'),
+    ('a0000001-0000-0000-0000-000000000003', 'Electrical Contractors', '238210', NOW() + INTERVAL '3 days', 630000, 1350000, 0.78, 'pending'),
+    ('a0000001-0000-0000-0000-000000000003', 'Generator Rental', '532490', NOW() + INTERVAL '1 day', 350000, 750000, 0.75, 'pending'),
+    ('a0000001-0000-0000-0000-000000000004', 'Emergency Construction', '236220', NOW() + INTERVAL '7 days', 7000000, 15000000, 0.72, 'pending'),
+    ('a0000001-0000-0000-0000-000000000004', 'Debris Removal', '562119', NOW() + INTERVAL '5 days', 2800000, 6000000, 0.68, 'pending'),
+    ('a0000001-0000-0000-0000-000000000005', 'Cleanup Services', '561720', NOW() + INTERVAL '7 days', 560000, 1200000, 0.71, 'pending'),
+    ('a0000001-0000-0000-0000-000000000006', 'Sanitation Services', '562991', NOW() + INTERVAL '3 days', 490000, 1050000, 0.83, 'pending'),
+    ('a0000001-0000-0000-0000-000000000006', 'Debris/Water Removal', '562119', NOW() + INTERVAL '4 days', 1750000, 3750000, 0.80, 'pending'),
+    ('a0000001-0000-0000-0000-000000000007', 'Debris Removal', '562119', NOW() + INTERVAL '3 days', 1400000, 3000000, 0.77, 'pending');

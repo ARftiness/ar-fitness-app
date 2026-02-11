@@ -106,6 +106,51 @@ NOAA_EVENT_TYPE_MAP: dict[str, str] = {
 US_STATE_ABBREVIATIONS: set[str] = set(STATE_TO_FEMA_REGION.keys())
 
 
+# ---------------------------------------------------------------------------
+# Severity helper functions (used by normalizers and referenced in tests)
+# ---------------------------------------------------------------------------
+
+def _hurricane_severity(category: int) -> float:
+    """Map Saffir-Simpson category (1-5) to severity (0-10)."""
+    mapping = {1: 4.0, 2: 5.5, 3: 7.0, 4: 8.5, 5: 10.0}
+    return mapping.get(category, 4.0)
+
+
+def _earthquake_severity(magnitude: float) -> float:
+    """Map earthquake magnitude to severity (0-10)."""
+    if magnitude >= 7.0:
+        return 10.0
+    elif magnitude >= 6.0:
+        return 8.0
+    elif magnitude >= 5.0:
+        return 6.0
+    elif magnitude >= 4.0:
+        return 4.0
+    elif magnitude >= 3.0:
+        return 2.0
+    else:
+        return 1.0
+
+
+def _wildfire_severity(acres: float) -> float:
+    """Map wildfire acreage to severity (0-10)."""
+    if acres > 50000:
+        return 10.0
+    elif acres > 10000:
+        return 8.0
+    elif acres > 1000:
+        return 6.0
+    elif acres > 100:
+        return 4.0
+    else:
+        return 2.0
+
+
+def _map_fema_incident_type(incident_type: str) -> str:
+    """Map FEMA incident type string to unified event type."""
+    return FEMA_INCIDENT_TYPE_MAP.get(incident_type, "other")
+
+
 def _parse_datetime(value: Any) -> Optional[datetime]:
     """Best-effort datetime parsing from various string formats."""
     if value is None:

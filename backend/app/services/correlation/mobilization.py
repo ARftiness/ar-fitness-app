@@ -37,6 +37,10 @@ def _score_to_label(score: float) -> str:
     return "MINIMAL"
 
 
+# Alias for backwards compatibility / tests
+_get_label = _score_to_label
+
+
 def _clamp(value: float, low: float = 0.0, high: float = 10.0) -> float:
     """Clamp *value* into the [low, high] range."""
     return max(low, min(value, high))
